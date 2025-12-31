@@ -1,0 +1,42 @@
+.teacher-register-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.teacher-register-kicker {
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.teacher-register-title {
+  font-size: 1.8rem;
+}
+
+.teacher-register-form {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.teacher-register-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.teacher-register-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.teacher-register-error {
+  color: var(--color-danger);
+  font-weight: 600;
+}

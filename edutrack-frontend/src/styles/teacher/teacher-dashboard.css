@@ -1,0 +1,15 @@
+.teacher-dashboard-shell {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.teacher-dashboard-title {
+  margin-bottom: var(--spacing-sm);
+}
+
+.teacher-dashboard-placeholder {
+  color: var(--color-text-muted);
+}
