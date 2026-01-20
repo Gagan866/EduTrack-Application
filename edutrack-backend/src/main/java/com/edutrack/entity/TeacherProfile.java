@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @Data
 @Builder
@@ -25,11 +26,27 @@ public class TeacherProfile {
 
     private String fullName;
     private String gender;
+    
+    @Column(unique = true, nullable = false, length = 7)
     private String employeeId;
+    
     private String qualification;
+    
+    @Column(unique = true, nullable = false, length = 10)
     private String phone;
+    
     private String designation;
     private String department;
     private LocalDate dateOfJoining;
     private String email;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(name = "faculty_role")
+    private FacultyRole facultyRole;
+    
+    @ElementCollection(targetClass = CoordinatorRole.class, fetch = FetchType.EAGER)
+    @CollectionTable(name = "teacher_coordinator_roles", joinColumns = @JoinColumn(name = "teacher_id"))
+    @Enumerated(EnumType.STRING)
+    @Column(name = "coordinator_role")
+    private Set<CoordinatorRole> coordinatorRoles;
 }

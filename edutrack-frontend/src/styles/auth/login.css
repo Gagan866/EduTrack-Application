@@ -1,44 +1,51 @@
 .auth-login-shell {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: var(--spacing-xl);
 }
 
 .auth-login-card {
-  background: var(--color-panel);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-xl);
-  box-shadow: var(--shadow-soft);
-  width: min(520px, 95vw);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 40px;
+  max-width: 440px;
+  width: 100%;
 }
 
 .auth-login-header {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
 }
 
 .auth-login-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(110, 231, 183, 0.12);
-  display: grid;
-  place-items: center;
-  color: var(--color-accent);
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--spacing-md);
+  border-radius: var(--radius);
+  background: rgba(37, 99, 235, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
 }
 
 .auth-login-kicker {
-  color: var(--color-text-muted);
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-xs);
 }
 
 .auth-login-title {
-  font-size: 1.6rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .auth-login-form {
@@ -49,27 +56,41 @@
 
 .auth-login-group {
   display: flex;
-  gap: var(--spacing-sm);
+  flex-direction: column;
 }
 
 .auth-login-error {
-  color: var(--color-danger);
-  font-weight: 600;
+  color: var(--error);
+  font-size: 0.875rem;
+  padding: var(--spacing-sm);
+  background: rgba(220, 38, 38, 0.1);
+  border-radius: var(--radius);
+  text-align: center;
 }
 
 .auth-login-footer {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  color: var(--color-text-muted);
-  flex-wrap: wrap;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
 }
 
 .auth-login-link {
-  color: var(--color-accent);
-  font-weight: 700;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
 }
 
-.auth-login-divider {
-  color: var(--color-border);
+.auth-login-link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .auth-login-card {
+    padding: var(--spacing-lg);
+  }
 }

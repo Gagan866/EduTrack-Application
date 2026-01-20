@@ -8,7 +8,6 @@ function Landing() {
   return (
     <section className="landing-shell">
       <div className="landing-card">
-        <p className="landing-pill">Unified academic portal</p>
         <h1 className="landing-title">EduTrack</h1>
         <p className="landing-subtitle">
           Simple authentication, guided onboarding, and dashboards built for students and teachers.
@@ -19,16 +18,11 @@ function Landing() {
               <LoginIcon fontSize="small" /> Login
             </Button>
           </Link>
-          <div className="landing-register-group">
-            <Link to="/register/student" className="landing-action-link">
-              <Button variant="ghost">
-                <PersonAddAltIcon fontSize="small" /> Register Student
-              </Button>
-            </Link>
-            <Link to="/register/teacher" className="landing-action-link">
-              <Button variant="neutral">Register Teacher</Button>
-            </Link>
-          </div>
+          <Link to="/register" className="landing-action-link">
+            <Button variant="ghost">
+              <PersonAddAltIcon fontSize="small" /> Register
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

@@ -41,9 +41,10 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/auth/login", "/auth/register/**", "/auth/verify-email", "/auth/reset-password").permitAll()
+                .requestMatchers(HttpMethod.POST, "/auth/login", "/auth/register/**", "/auth/verify-email", "/auth/reset-password", "/auth/validate-user", "/auth/upload-profile-image", "/student/validate-aadhaar").permitAll()
                     .requestMatchers("/uploads/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/me").authenticated()
+                        .requestMatchers("/api/roles/**").hasAnyRole("ADMIN", "TEACHER")
                         .requestMatchers("/student/**").hasRole("STUDENT")
                         .requestMatchers("/teacher/**").hasRole("TEACHER")
                         .anyRequest().authenticated()
@@ -67,7 +68,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);

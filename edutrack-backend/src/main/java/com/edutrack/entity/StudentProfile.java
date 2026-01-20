@@ -43,7 +43,7 @@ public class StudentProfile {
     private String year;
     private String semester;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = true)
     private String registrationNumber;
 
     private String admissionYear;
@@ -59,6 +59,7 @@ public class StudentProfile {
 
     private String fatherName;
     private String motherName;
+    private String parentEmail;
     private String parentMobile;
 
     private String profileImagePath;

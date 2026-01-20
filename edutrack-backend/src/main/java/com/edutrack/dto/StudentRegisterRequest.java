@@ -3,7 +3,6 @@ package com.edutrack.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-import org.springframework.web.multipart.MultipartFile;
 
 @Data
 public class StudentRegisterRequest {
@@ -14,6 +13,7 @@ public class StudentRegisterRequest {
     @NotBlank private String phone;
     @Email @NotBlank private String primaryEmail;
     private String secondaryEmail;
+    @NotBlank private String password;
     @NotBlank private String aadhaarNumber;
 
     // Address
@@ -27,7 +27,7 @@ public class StudentRegisterRequest {
     @NotBlank private String department;
     @NotBlank private String year;
     @NotBlank private String semester;
-    @NotBlank private String registrationNumber;
+    private String registrationNumber;
     @NotBlank private String admissionYear;
     @NotBlank private String admissionType;
     @NotBlank private String educationBoard;
@@ -42,8 +42,6 @@ public class StudentRegisterRequest {
     // Parent
     @NotBlank private String fatherName;
     @NotBlank private String motherName;
+    private String parentEmail; // Optional - validated in service if provided
     @NotBlank private String parentMobile;
-
-    // Upload
-    private MultipartFile profileImage;
 }

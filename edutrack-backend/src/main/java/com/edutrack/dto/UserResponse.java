@@ -1,6 +1,5 @@
 package com.edutrack.dto;
 
-import com.edutrack.entity.Role;
 import lombok.Builder;
 import lombok.Data;
 
@@ -9,6 +8,6 @@ import lombok.Data;
 public class UserResponse {
     private Long id;
     private String email;
-    private Role role;
+    private String role;
     private String name;
 }

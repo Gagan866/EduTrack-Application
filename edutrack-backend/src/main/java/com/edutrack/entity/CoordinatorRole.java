@@ -1,0 +1,10 @@
+package com.edutrack.entity;
+
+public enum CoordinatorRole {
+    EXAM_COORDINATOR,
+    PLACEMENT_COORDINATOR,
+    EVENT_COORDINATOR,
+    ACADEMIC_COORDINATOR,
+    SPORTS_COORDINATOR,
+    LIBRARY_COORDINATOR
+}

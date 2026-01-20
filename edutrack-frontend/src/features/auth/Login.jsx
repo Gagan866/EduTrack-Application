@@ -26,14 +26,28 @@ function Login() {
     try {
       const { data } = await login(values)
       localStorage.setItem('edutrack_token', data.token)
-      const profile = await getMe()
-      const role = profile.data.role
-      localStorage.setItem('edutrack_role', role)
-      localStorage.setItem('edutrack_email', profile.data.email)
-      if (role === 'STUDENT') {
+      localStorage.setItem('edutrack_role', data.role)
+      localStorage.setItem('edutrack_email', data.email)
+      
+      // Store faculty and coordinator roles if user is a teacher
+      if (data.facultyRole) {
+        localStorage.setItem('edutrack_faculty_role', data.facultyRole)
+      }
+      if (data.coordinatorRoles) {
+        localStorage.setItem('edutrack_coordinator_roles', JSON.stringify(data.coordinatorRoles))
+      }
+      
+      if (data.role === 'STUDENT') {
         navigate('/dashboard/student', { replace: true })
-      } else if (role === 'TEACHER') {
-        navigate('/dashboard/teacher', { replace: true })
+      } else if (data.role === 'ADMIN') {
+        navigate('/role-management', { replace: true })
+      } else if (data.role === 'TEACHER') {
+        // PRINCIPAL and HOD go to role management, others to teacher dashboard
+        if (data.facultyRole === 'PRINCIPAL' || data.facultyRole === 'HOD') {
+          navigate('/role-management', { replace: true })
+        } else {
+          navigate('/dashboard/teacher', { replace: true })
+        }
       } else {
         navigate(location.state?.from || '/', { replace: true })
       }
@@ -50,8 +64,7 @@ function Login() {
             <LockOpenIcon fontSize="medium" />
           </div>
           <div>
-            <p className="auth-login-kicker">Secure access</p>
-            <h2 className="auth-login-title">Login to EduTrack</h2>
+            <h2 className="auth-login-title">Login</h2>
           </div>
         </div>
 
@@ -94,12 +107,8 @@ function Login() {
 
         <div className="auth-login-footer">
           <span>New here?</span>
-          <Link to="/register/student" className="auth-login-link">
-            Register a student
-          </Link>
-          <span className="auth-login-divider">|</span>
-          <Link to="/register/teacher" className="auth-login-link">
-            Register a teacher
+          <Link to="/register" className="auth-login-link">
+            Register
           </Link>
         </div>
       </div>

@@ -1,15 +1,47 @@
 .student-dashboard-shell {
-  background: var(--color-panel);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
-  box-shadow: var(--shadow-soft);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+.student-dashboard-header {
+  margin-bottom: var(--spacing-xl);
 }
 
 .student-dashboard-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: var(--spacing-sm);
 }
 
+.student-dashboard-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.student-dashboard-content {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.student-dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.student-dashboard-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
 .student-dashboard-placeholder {
-  color: var(--color-text-muted);
+  color: var(--text-secondary);
+  text-align: center;
+  padding: var(--spacing-xl);
 }
